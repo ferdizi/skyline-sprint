@@ -1,0 +1,14 @@
+const arena=document.querySelector('#arena'),scoreEl=document.querySelector('#score'),comboEl=document.querySelector('#combo'),timeEl=document.querySelector('#time'),bestEl=document.querySelector('#best'),statusEl=document.querySelector('#status'),board=document.querySelector('#board');
+let score=0,combo=1,time=60,playing=false,lit=-1,storm=-1,timer=null,spawnTimer=null,idle=0,best=+(localStorage.skylineBest||0);bestEl.textContent=best;
+const cells=[...Array(9)].map((_,i)=>{const b=document.createElement('button');b.className='cell';b.textContent=i+1;b.setAttribute('aria-label','Beacon '+(i+1));b.onclick=()=>hit(i);arena.append(b);return b});
+function paint(){cells.forEach((c,i)=>{c.className='cell'+(i===lit?' lit':i===storm?' storm':'');c.textContent=i===lit?'★':i===storm?'☁':i+1});scoreEl.textContent=score;comboEl.textContent='×'+combo;timeEl.textContent=time}
+function spawn(){lit=Math.floor(Math.random()*9);do{storm=Math.floor(Math.random()*9)}while(storm===lit);paint();clearTimeout(spawnTimer);spawnTimer=setTimeout(()=>{if(playing){combo=1;spawn()}},Math.max(650,1250-score*4))}
+function hit(i){idle=0;if(!playing)return;if(i===lit){score+=10*combo;combo=Math.min(5,combo+1);statusEl.textContent='Clean hit. Keep the combo alive.';spawn()}else if(i===storm){score=Math.max(0,score-25);combo=1;statusEl.textContent='Storm cell. Minus 25.';spawn()}else{combo=1;statusEl.textContent='Miss. Combo reset.'}paint()}
+function finish(){playing=false;clearInterval(timer);clearTimeout(spawnTimer);lit=storm=-1;best=Math.max(best,score);localStorage.skylineBest=best;bestEl.textContent=best;const name=(document.querySelector('#player').value||'PLAYER').trim().toUpperCase();const rows=JSON.parse(localStorage.skylineBoard||'[]');rows.push({name,score});rows.sort((a,b)=>b.score-a.score);localStorage.skylineBoard=JSON.stringify(rows.slice(0,10));renderBoard();statusEl.textContent=`Run complete: ${score}. ${name} is on the booth board.`;paint()}
+function renderBoard(){const rows=JSON.parse(localStorage.skylineBoard||'[]');board.innerHTML=rows.length?rows.map(r=>`<li>${r.name} — ${r.score}</li>`).join(''):'<li>No runs yet. Set the first mark.</li>'}
+function start(){score=0;combo=1;time=60;playing=true;idle=0;statusEl.textContent='Go. Hit stars, avoid storm clouds.';spawn();clearInterval(timer);timer=setInterval(()=>{time--;paint();if(time<=0)finish()},1000)}
+document.querySelector('#start').onclick=start;
+document.querySelector('#attract').onclick=()=>{statusEl.textContent='Attract mode: Skyline Sprint — 60 seconds, big targets, one button to play.';let n=0;const iv=setInterval(()=>{lit=n++%9;storm=(lit+4)%9;paint();if(n>18){clearInterval(iv);lit=storm=-1;paint()}},220)};
+addEventListener('keydown',e=>{const n=+e.key;if(n>=1&&n<=9)hit(n-1);if(e.code==='Space'&&!playing){e.preventDefault();start()}});
+setInterval(()=>{if(!playing&&++idle===20)document.querySelector('#attract').click()},1000);
+renderBoard();paint();

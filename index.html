@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skyline Sprint — Cloud9 Booth Mini Game</title><link rel="stylesheet" href="style.css"></head><body>
+<main><header><div><p class="eyebrow">CLOUD9 EVENT BOOTH · CATEGORY 3</p><h1>Skyline Sprint</h1><p>60 seconds. Hit the lit beacons, dodge the storm cells, chase the sky.</p></div><div class="stats"><span>Score <b id="score">0</b></span><span>Combo <b id="combo">×1</b></span><span>Time <b id="time">60</b></span><span>Best <b id="best">0</b></span></div></header>
+<section id="arena" aria-label="Game arena"></section>
+<div class="controls"><button id="start">Start run</button><button id="attract">Attract mode</button><label>Player <input id="player" maxlength="16" placeholder="Your tag"></label><span id="status">Press Start, then click or tap lit beacons. Keys 1–9 also work.</span></div>
+<section class="panel"><h2>Booth leaderboard</h2><ol id="board"></ol><p>Built for a shared event screen: one-button start, big targets, keyboard fallback, local leaderboard, automatic attract mode after 20 idle seconds.</p></section></main>
+<script src="game.js"></script></body></html>
