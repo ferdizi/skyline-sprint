@@ -7,3 +7,7 @@ JetBrains tools: WebStorm project structure (.idea) and Junie guidelines (.junie
 Methodology: Booth constraints first, dependency-free web build, verified game loop (score, combo, storm penalty, timer, leaderboard).
 Still needed before submit: Devpost registration by Gadiel, public repo URL, hosted demo URL, public YouTube demo video under 3 minutes, redeem JetBrains access codes after registration.
 Deadline: 12 Jan 2027 11:00 PT = 13 Jan 2027 02:00 WIB.
+
+Repo: https://github.com/ferdizi/skyline-sprint
+Demo: https://ferdizi.github.io/skyline-sprint/
+Video file: demo-video.mp4 (48s, upload to YouTube public before submit)
